@@ -1,0 +1,223 @@
+==============================================================================
+CMPSC 412 - Lab 8: Which data structure works better?
+==============================================================================
+Dataset file     : dataset_46557.csv
+Employees loaded : 100,000   (16 columns, 0 rows skipped)
+Employee_ID range: 1 .. 100,000
+File sorted by ID: yes
+Python           : 3.12.7
+Random seed      : 170405   (run with --seed 170405 to repeat these choices)
+BST height       : 45 levels (a perfectly balanced tree would need 17)
+
+Extra (not required) - time to build each structure from the data
++-------------+-----------------+
+| Structure   | Build time (ms) |
++-------------+-----------------+
+| List        |            2.88 |
+| Dictionary  |            8.35 |
+| BST         |          129.63 |
+| Linked List |           19.92 |
++-------------+-----------------+
+
+------------------------------------------------------------------------------
+1. PRINT ALL ELEMENTS
+------------------------------------------------------------------------------
+Every record of every structure is printed to text files in lab8_output/.
+
+List: printed 100,000 records in 269.40 ms -> lab8_output\print_list.txt
+   first 3 printed lines:
+   1 | 56 | 37954.0 | Female | HR | 16 | PhD | 5.0 | 48.0 | Liverpool | UK | 9 | Liverpool...
+   2 | 46 | 94373.0 | Female | HR | 16 | Master | 4.0 | 35.0 | Ottawa | Canada | 1 | Teles...
+   3 | 32 | 99906.0 | Female | IT | 4 | High School | 4.0 | 58.0 | Munich | Germany | 2 | ...
+
+Dictionary: printed 100,000 records in 290.72 ms -> lab8_output\print_dictionary.txt
+   first 3 printed lines:
+   1 | 56 | 37954.0 | Female | HR | 16 | PhD | 5.0 | 48.0 | Liverpool | UK | 9 | Liverpool...
+   2 | 46 | 94373.0 | Female | HR | 16 | Master | 4.0 | 35.0 | Ottawa | Canada | 1 | Teles...
+   3 | 32 | 99906.0 | Female | IT | 4 | High School | 4.0 | 58.0 | Munich | Germany | 2 | ...
+
+BST: printed 100,000 records in 309.73 ms -> lab8_output\print_bst.txt
+   first 3 printed lines:
+   1 | 56 | 37954.0 | Female | HR | 16 | PhD | 5.0 | 48.0 | Liverpool | UK | 9 | Liverpool...
+   2 | 46 | 94373.0 | Female | HR | 16 | Master | 4.0 | 35.0 | Ottawa | Canada | 1 | Teles...
+   3 | 32 | 99906.0 | Female | IT | 4 | High School | 4.0 | 58.0 | Munich | Germany | 2 | ...
+
+Linked List: printed 100,000 records in 281.03 ms -> lab8_output\print_linked_list.txt
+   first 3 printed lines:
+   1 | 56 | 37954.0 | Female | HR | 16 | PhD | 5.0 | 48.0 | Liverpool | UK | 9 | Liverpool...
+   2 | 46 | 94373.0 | Female | HR | 16 | Master | 4.0 | 35.0 | Ottawa | Canada | 1 | Teles...
+   3 | 32 | 99906.0 | Female | IT | 4 | High School | 4.0 | 58.0 | Munich | Germany | 2 | ...
+
+Table-1: Time to print all elements
++-------------+---------+----------------+---------------------------------+
+| Structure   | Records | Print all (ms) | Traverse only, no printing (ms) |
++-------------+---------+----------------+---------------------------------+
+| List        | 100,000 |         269.40 |                            3.01 |
+| Dictionary  | 100,000 |         290.72 |                            3.09 |
+| BST         | 100,000 |         309.73 |                           16.02 |
+| Linked List | 100,000 |         281.03 |                            4.93 |
++-------------+---------+----------------+---------------------------------+
+
+------------------------------------------------------------------------------
+2. FIND (RETRIEVE) A RANDOM EMPLOYEE_ID
+------------------------------------------------------------------------------
+(10 untimed warm-up rounds of find/insert/delete were run first.)
+
+Trial 1: find Employee_ID 85266  (position 85,266 of 100,000 in the list/linked list; BST depth 25)
+   List             3,540.30 µs   found: 85266 | 37 | 99735.0 | Male | Marketing | 7 | PhD | 3.0 |...
+   Dictionary           1.30 µs   found: 85266 | 37 | 99735.0 | Male | Marketing | 7 | PhD | 3.0 |...
+   BST                  4.30 µs   found: 85266 | 37 | 99735.0 | Male | Marketing | 7 | PhD | 3.0 |...
+   Linked List      4,544.50 µs   found: 85266 | 37 | 99735.0 | Male | Marketing | 7 | PhD | 3.0 |...
+
+Trial 2: find Employee_ID 29256  (position 29,256 of 100,000 in the list/linked list; BST depth 21)
+   List               768.50 µs   found: 29256 | 43 | 34381.0 | Female | HR | 12 | Bachelor | 2.0 ...
+   Dictionary           1.00 µs   found: 29256 | 43 | 34381.0 | Female | HR | 12 | Bachelor | 2.0 ...
+   BST                  1.40 µs   found: 29256 | 43 | 34381.0 | Female | HR | 12 | Bachelor | 2.0 ...
+   Linked List        976.10 µs   found: 29256 | 43 | 34381.0 | Female | HR | 12 | Bachelor | 2.0 ...
+
+Trial 3: find Employee_ID 36510  (position 36,510 of 100,000 in the list/linked list; BST depth 32)
+   List               816.60 µs   found: 36510 | 33 | 113421.0 | Male | IT | 10 | High School | 3....
+   Dictionary           0.90 µs   found: 36510 | 33 | 113421.0 | Male | IT | 10 | High School | 3....
+   BST                  2.10 µs   found: 36510 | 33 | 113421.0 | Male | IT | 10 | High School | 3....
+   Linked List      1,235.50 µs   found: 36510 | 33 | 113421.0 | Male | IT | 10 | High School | 3....
+
+Trial 4: find Employee_ID 55584  (position 55,584 of 100,000 in the list/linked list; BST depth 15)
+   List             1,458.60 µs   found: 55584 | 53 | 109199.0 | Female | Marketing | 10 | Master ...
+   Dictionary           0.80 µs   found: 55584 | 53 | 109199.0 | Female | Marketing | 10 | Master ...
+   BST                  1.40 µs   found: 55584 | 53 | 109199.0 | Female | Marketing | 10 | Master ...
+   Linked List      2,056.60 µs   found: 55584 | 53 | 109199.0 | Female | Marketing | 10 | Master ...
+
+Trial 5: find Employee_ID 30043  (position 30,043 of 100,000 in the list/linked list; BST depth 28)
+   List               681.80 µs   found: 30043 | 31 | 91696.0 | Female | IT | 5 | High School | 4....
+   Dictionary           0.50 µs   found: 30043 | 31 | 91696.0 | Female | IT | 5 | High School | 4....
+   BST                  1.80 µs   found: 30043 | 31 | 91696.0 | Female | IT | 5 | High School | 4....
+   Linked List      1,046.00 µs   found: 30043 | 31 | 91696.0 | Female | IT | 5 | High School | 4....
+
+Table-2: Time to find a random Employee_ID
++---------+-------------+---------------+-----------+-----------+-----------------+----------+------------------+
+| Trial   | Employee_ID | List position | BST depth | List (µs) | Dictionary (µs) | BST (µs) | Linked List (µs) |
++---------+-------------+---------------+-----------+-----------+-----------------+----------+------------------+
+| 1       |       85266 |        85,266 |        25 |  3,540.30 |            1.30 |     4.30 |         4,544.50 |
+| 2       |       29256 |        29,256 |        21 |    768.50 |            1.00 |     1.40 |           976.10 |
+| 3       |       36510 |        36,510 |        32 |    816.60 |            0.90 |     2.10 |         1,235.50 |
+| 4       |       55584 |        55,584 |        15 |  1,458.60 |            0.80 |     1.40 |         2,056.60 |
+| 5       |       30043 |        30,043 |        28 |    681.80 |            0.50 |     1.80 |         1,046.00 |
++---------+-------------+---------------+-----------+-----------+-----------------+----------+------------------+
+| Average |             |               |           |  1,453.16 |            0.90 |     2.20 |         1,971.74 |
++---------+-------------+---------------+-----------+-----------+-----------------+----------+------------------+
+
+------------------------------------------------------------------------------
+3. INSERT A RANDOM NEW EMPLOYEE
+------------------------------------------------------------------------------
+
+Trial 1: insert 144641 | 29 | 31677.0 | Female | Marketing | 30 | Master | 4.0 | 33...
+   List                 0.70 µs
+   Dictionary           0.60 µs
+   BST                  3.40 µs
+   Linked List          1.20 µs
+   all four now hold 100,001 records; new node is at BST depth 12
+
+Trial 2: insert 145011 | 54 | 35550.0 | Male | HR | 15 | PhD | 2.0 | 33.0 | Chicago...
+   List                 0.70 µs
+   Dictionary           0.30 µs
+   BST                  2.60 µs
+   Linked List          0.80 µs
+   all four now hold 100,002 records; new node is at BST depth 13
+
+Trial 3: insert 215336 | 21 | 52991.0 | Female | IT | 4 | PhD | 2.0 | 42.0 | Toront...
+   List                 0.80 µs
+   Dictionary           0.70 µs
+   BST                  4.00 µs
+   Linked List          1.20 µs
+   all four now hold 100,003 records; new node is at BST depth 14
+
+Trial 4: insert 158556 | 45 | 80066.0 | Male | HR | 4 | Bachelor | 1.0 | 31.0 | New...
+   List                 0.90 µs
+   Dictionary           0.70 µs
+   BST                  4.20 µs
+   Linked List          1.40 µs
+   all four now hold 100,004 records; new node is at BST depth 15
+
+Trial 5: insert 165752 | 33 | 116899.0 | Male | Finance | 14 | Bachelor | 2.0 | 57....
+   List                 0.90 µs
+   Dictionary           0.60 µs
+   BST                  4.30 µs
+   Linked List          1.40 µs
+   all four now hold 100,005 records; new node is at BST depth 16
+
+Table-3: Time to insert a random new employee
++---------+-----------------+-----------+-----------+-----------------+----------+------------------+
+| Trial   | New Employee_ID | BST depth | List (µs) | Dictionary (µs) | BST (µs) | Linked List (µs) |
++---------+-----------------+-----------+-----------+-----------------+----------+------------------+
+| 1       |          144641 |        12 |      0.70 |            0.60 |     3.40 |             1.20 |
+| 2       |          145011 |        13 |      0.70 |            0.30 |     2.60 |             0.80 |
+| 3       |          215336 |        14 |      0.80 |            0.70 |     4.00 |             1.20 |
+| 4       |          158556 |        15 |      0.90 |            0.70 |     4.20 |             1.40 |
+| 5       |          165752 |        16 |      0.90 |            0.60 |     4.30 |             1.40 |
++---------+-----------------+-----------+-----------+-----------------+----------+------------------+
+| Average |                 |           |      0.80 |            0.58 |     3.70 |             1.20 |
++---------+-----------------+-----------+-----------+-----------------+----------+------------------+
+
+------------------------------------------------------------------------------
+4. DELETE A RANDOM EMPLOYEE_ID
+------------------------------------------------------------------------------
+
+Trial 1: delete Employee_ID 77870  (position 77,870 of 100,005; BST depth 22)
+   List             5,193.40 µs
+   Dictionary           2.10 µs
+   BST                  7.10 µs
+   Linked List      4,941.50 µs
+   all four now hold 100,004 records
+
+Trial 2: delete Employee_ID 2919  (position 2,919 of 100,004; BST depth 19)
+   List               133.20 µs
+   Dictionary           1.30 µs
+   BST                  3.10 µs
+   Linked List        123.70 µs
+   all four now hold 100,003 records
+
+Trial 3: delete Employee_ID 74561  (position 74,560 of 100,003; BST depth 27)
+   List             4,684.30 µs
+   Dictionary           2.20 µs
+   BST                  6.60 µs
+   Linked List      4,403.40 µs
+   all four now hold 100,002 records
+
+Trial 4: delete Employee_ID 44552  (position 44,551 of 100,002; BST depth 19)
+   List             2,471.90 µs
+   Dictionary           1.90 µs
+   BST                  5.70 µs
+   Linked List      2,073.50 µs
+   all four now hold 100,001 records
+
+Trial 5: delete Employee_ID 34716  (position 34,715 of 100,001; BST depth 29)
+   List             1,744.00 µs
+   Dictionary           1.30 µs
+   BST                  3.40 µs
+   Linked List      1,365.80 µs
+   all four now hold 100,000 records
+
+Table-4: Time to delete a random Employee_ID
++---------+-------------+---------------+-----------+-----------+-----------------+----------+------------------+
+| Trial   | Employee_ID | List position | BST depth | List (µs) | Dictionary (µs) | BST (µs) | Linked List (µs) |
++---------+-------------+---------------+-----------+-----------+-----------------+----------+------------------+
+| 1       |       77870 |        77,870 |        22 |  5,193.40 |            2.10 |     7.10 |         4,941.50 |
+| 2       |        2919 |         2,919 |        19 |    133.20 |            1.30 |     3.10 |           123.70 |
+| 3       |       74561 |        74,560 |        27 |  4,684.30 |            2.20 |     6.60 |         4,403.40 |
+| 4       |       44552 |        44,551 |        19 |  2,471.90 |            1.90 |     5.70 |         2,073.50 |
+| 5       |       34716 |        34,715 |        29 |  1,744.00 |            1.30 |     3.40 |         1,365.80 |
++---------+-------------+---------------+-----------+-----------+-----------------+----------+------------------+
+| Average |             |               |           |  2,845.36 |            1.76 |     5.18 |         2,581.58 |
++---------+-------------+---------------+-----------+-----------+-----------------+----------+------------------+
+
+Summary of averages
++-------------+----------------+-----------+-------------+-------------+
+| Structure   | Print all (ms) | Find (µs) | Insert (µs) | Delete (µs) |
++-------------+----------------+-----------+-------------+-------------+
+| List        |         269.40 |  1,453.16 |        0.80 |    2,845.36 |
+| Dictionary  |         290.72 |      0.90 |        0.58 |        1.76 |
+| BST         |         309.73 |      2.20 |        3.70 |        5.18 |
+| Linked List |         281.03 |  1,971.74 |        1.20 |    2,581.58 |
++-------------+----------------+-----------+-------------+-------------+
+
+Results saved to lab8_output\lab8_results.txt
